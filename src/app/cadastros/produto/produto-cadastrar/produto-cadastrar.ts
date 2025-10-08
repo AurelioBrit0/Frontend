@@ -5,7 +5,7 @@ import { FloatLabel } from 'primeng/floatlabel';
 import { InputMask } from 'primeng/inputmask';
 import { InputText } from 'primeng/inputtext';
 import { ButtonDirective } from "primeng/button";
-import { ClienteService } from '../produto-service';
+import { ProdutoService } from '../produto-service';
 import { ToastModule } from 'primeng/toast';
 import { MessageService } from 'primeng/api';
 import { Router, RouterLink } from '@angular/router';
@@ -25,14 +25,14 @@ import { Router, RouterLink } from '@angular/router';
   templateUrl: './produto-cadastrar.html',
   styleUrl: './produto-cadastrar.scss'
 })
-export class ClienteCadastrar implements OnInit{
+export class ProdutoCadastrar implements OnInit{
 
   @Input() id!:string;
 
-  formularioCliente!: FormGroup;
+  formularioProduto!: FormGroup;
 
   constructor(private readonly formBuilder: FormBuilder,
-    private readonly clienteService: ClienteService,
+    private readonly produtoService: ProdutoService,
     private readonly messageService: MessageService,
     private readonly route: Router
   ) {
@@ -42,12 +42,12 @@ export class ClienteCadastrar implements OnInit{
   ngOnInit(): void {
     this.configurarFormulario();
     if(this.id){
-      this.buscarClientePorId();
+      this.buscarProdutoPorId();
     }
   }
 
   configurarFormulario() {
-    this.formularioCliente = this.formBuilder.group({
+    this.formularioProduto = this.formBuilder.group({
       id: [],
       nome: [null,Validators.compose([Validators.required,
         Validators.maxLength(60), Validators.minLength(2)])],
@@ -55,51 +55,51 @@ export class ClienteCadastrar implements OnInit{
     });
   }
 
-  salvarCliente() {
-    if(this.formularioCliente.invalid){
+  salvarProduto() {
+    if(this.formularioProduto.invalid){
       console.log('formulario invalido');
       this.messageService.add({ severity: 'error', summary: 'Erro', detail: 'Formulario inválido!' });
     } else {
       if(this.id) {
-        this.atualizarCliente();
+        this.atualizarProduto();
       } else {
-        this.adicionarNovoCliente();
+        this.adicionarNovoProduto();
       }
     }
 
   }
 
-  buscarClientePorId() {
-    this.clienteService.buscarClientePorId(this.id).subscribe({
-      next: (cliente) => {
-        this.formularioCliente.patchValue(cliente);
+  buscarProdutoPorId() {
+    this.produtoService.buscarProdutoPorId(this.id).subscribe({
+      next: (produto) => {
+        this.formularioProduto.patchValue(produto);
       }, error: (erro) => {
-        this.messageService.add({ severity: 'error', summary: 'Erro', detail: 'Erro ao buscar cliente!' });
+        this.messageService.add({ severity: 'error', summary: 'Erro', detail: 'Erro ao buscar produto!' });
       }
     })
   }
 
-  adicionarNovoCliente(){
-    this.clienteService.salvarCliente(this.formularioCliente.value)
+  adicionarNovoProduto(){
+    this.produtoService.salvarProduto(this.formularioProduto.value)
     .subscribe({
       next: (_) => {
-        this.messageService.add({ severity: 'success', summary: 'Sucesso', detail: 'Cliente Salvo com sucesso!' });
-        this.route.navigateByUrl('/clientes/listar');
+        this.messageService.add({ severity: 'success', summary: 'Sucesso', detail: 'Produto Salvo com sucesso!' });
+        this.route.navigateByUrl('/produtos/listar');
       },
       error: (erro) => {
-        this.messageService.add({ severity: 'error', summary: 'Erro', detail: 'Erro ao salvar cliente!' });
+        this.messageService.add({ severity: 'error', summary: 'Erro', detail: 'Erro ao salvar produto!' });
       }
     })
   }
 
-  atualizarCliente(){
-    this.clienteService.atualizarCliente(this.id, this.formularioCliente.value)
+  atualizarProduto(){
+    this.produtoService.atualizarProduto(this.id, this.formularioProduto.value)
     .subscribe({
       next: (_) => {
-        this.route.navigateByUrl('/clientes/listar');
+        this.route.navigateByUrl('/produtos/listar');
       },
       error: (erro) => {
-        this.messageService.add({ severity: 'error', summary: 'Erro', detail: 'Erro ao atualizar cliente!' });
+        this.messageService.add({ severity: 'error', summary: 'Erro', detail: 'Erro ao atualizar produto!' });
       }
     })
   }

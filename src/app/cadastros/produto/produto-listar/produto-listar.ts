@@ -1,7 +1,7 @@
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
-import { ClienteService } from '../produto-service';
+import { ProdutoService } from '../produto-service';
 import { TableModule } from 'primeng/table';
-import { Cliente } from '../models/produto.model';
+import { Produto } from '../models/produto.model';
 import { ButtonModule } from 'primeng/button';
 import { TooltipModule } from 'primeng/tooltip';
 import { CardModule } from 'primeng/card';
@@ -20,45 +20,45 @@ import { Toast } from 'primeng/toast';
   ],
   standalone: true,
   providers: [],
-  templateUrl: './cliente-listar.html',
-  styleUrl: './cliente-listar.scss'
+  templateUrl: './produto-listar.html',
+  styleUrl: './produto-listar.scss'
 })
-export class ClienteListar implements OnInit {
+export class ProdutoListar implements OnInit {
 
-  clientes: any[] = [];
+  produtos: any[] = [];
 
   constructor(
-    private readonly clienteService: ClienteService,
+    private readonly produtoService: ProdutoService,
   private readonly detectorMudancas: ChangeDetectorRef,
 private readonly messageService: MessageService) {}
 
 
   ngOnInit(): void {
-   this.listarClientes();
+   this.listarProdutos();
   }
 
-  listarClientes(): void {
-    this.clienteService.listarClientes().subscribe({
-    next: (listaClientes: any[]) => {
-      this.clientes = listaClientes;
-      console.log(this.clientes);
+  listarProdutos(): void {
+    this.produtoService.listarProdutos().subscribe({
+    next: (listaProdutos: any[]) => {
+      this.produtos = listaProdutos;
+      console.log(this.produtos);
       this.detectorMudancas.detectChanges();
     },
     error: error => {
-      console.log("Erro ao buscar clientes");
+      console.log("Erro ao buscar produtos");
       console.log(error);
     }
    });
   }
 
-  deletarCliente(id: string) {
-    this.clienteService.deleteCliente(id).subscribe({
+  deletarProduto(id: string) {
+    this.produtoService.deleteProduto(id).subscribe({
       next: (_) => {
-        this.messageService.add({ severity: 'success', summary: 'Sucesso', detail: 'Cliente deletado com sucesso!' });
-        this.listarClientes();
+        this.messageService.add({ severity: 'success', summary: 'Sucesso', detail: 'Produto deletado com sucesso!' });
+        this.listarProdutos();
       },
       error: (erro) => {
-        this.messageService.add({ severity: 'error', summary: 'Erro', detail: 'Erro ao deletar cliente!' });
+        this.messageService.add({ severity: 'error', summary: 'Erro', detail: 'Erro ao deletar produto!' });
       }
     })
   }

@@ -1,20 +1,20 @@
 import { Routes } from '@angular/router';
 
-export const CLIENTES_ROUTES: Routes = [
+export const PRODUTOS_ROUTES: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'listar' },
   {
     path: 'listar',
     loadComponent: () =>
-      import('./cliente-listar/cliente-listar').then(m => m.ClienteListar)
+      import('./produto-listar/produto-listar').then(m => m.ProdutoListar)
   },
   {
     path: 'novo',
     loadComponent: () =>
-      import('./cliente-cadastrar/cliente-cadastrar').then(m => m.ClienteCadastrar)
+      import('./produto-cadastrar/produto-cadastrar').then(m => m.ProdutoCadastrar)
   },
   {
     path: ':id/editar',
     loadComponent: () =>
-      import('./cliente-cadastrar/cliente-cadastrar').then(m => m.ClienteCadastrar)
+      import('./produto-cadastrar/produto-cadastrar').then(m => m.ProdutoCadastrar)
   }
 ];

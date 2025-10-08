@@ -1,4 +1,4 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpProduto } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Produto } from './models/produto.model';
 
@@ -11,26 +11,26 @@ export class ProdutoService {
 
   constructor(private readonly httpProduto: HttpProduto) {}
 
-  listarClientes() {
+  listarProdutos() {
      return this.httpProduto.get<any[]>(`${this.urlProduto}/listar`);
   }
 
-  salvarCliente(produto: Produto) {
+  salvarProduto(produto: Produto) {
     return this.httpProduto.post<Produto>(
       `${this.urlProduto}/salvar-produto`,
       produto
     )
   }
 
-  buscarClientePorId(id: string) {
-    return this.httpProduto.get<Produto>(`${this.urlProduto}/buscar-cliente/${id}`);
+  buscarProdutoPorId(id: string) {
+    return this.httpProduto.get<Produto>(`${this.urlProduto}/buscar-produto/${id}`);
   }
 
-  atualizarCliente(id: string, cliente: Produto) {
-    return this.httpProduto.put<Produto>(`${this.urlProduto}/atualizar-cliente/${id}`, cliente);
+  atualizarProduto(id: string, produto: Produto) {
+    return this.httpProduto.put<Produto>(`${this.urlProduto}/atualizar-produto/${id}`, produto);
   }
 
-  deleteCliente(id: string) {
-    return this.httpProduto.delete(`${this.urlProduto}/deletar-cliente/${id}`);
+  deleteProduto(id: string) {
+    return this.httpProduto.delete(`${this.urlProduto}/deletar-produto/${id}`);
   }
 }
